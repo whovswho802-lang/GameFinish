@@ -3,3 +3,5 @@ dist
 src-tauri/target
 *.sqlite*
 dev*.log
+scripts/discord-setup/node_modules/
+.env
