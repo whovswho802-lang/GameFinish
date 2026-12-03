@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Inter,Segoe UI,sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d121b"/><stop offset="1" stop-color="#07080d"/></linearGradient><linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f16"/><stop offset="1" stop-color="#090c12"/></linearGradient><linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f141d"/><stop offset="1" stop-color="#0c1017"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff82"/><stop offset="1" stop-color="#a6ec55"/></linearGradient></defs>
+<rect width="1280" height="800" fill="url(#bg)"/><rect width="236" height="800" fill="url(#side)"/><line x1="236" y1="0" x2="236" y2="800" stroke="#171d28"/>
+<rect x="24" y="26" width="38" height="38" rx="12" fill="url(#accent)"/><text x="43" y="51" text-anchor="middle" font-size="18" fill="#101607">&#127918;</text>
+<text x="74" y="44" font-size="13" font-weight="700" letter-spacing="1.6" fill="#f2f6ee">GAMEFINISH</text><text x="74" y="59" font-size="9" letter-spacing="2" fill="#6b7688">STORY TRACKER</text>
+<text x="24" y="110" font-size="9" letter-spacing="2" fill="#6d788b" font-weight="700">WORKSPACE</text>
+<text x="52" y="153" font-size="12" fill="#8b96a9">Overview</text><text x="52" y="193" font-size="12" fill="#8b96a9">Backlog</text>
+<rect x="16" y="206" width="204" height="44" rx="10" fill="#16201a" stroke="#2c3a24"/><text x="52" y="233" font-size="12" fill="#d3ff98">Calendar</text>
+<text x="52" y="273" font-size="12" fill="#8b96a9">Statistics</text><text x="52" y="313" font-size="12" fill="#8b96a9">Settings</text>
+<rect x="16" y="720" width="204" height="42" rx="9" fill="#0b1017" stroke="#222c3a"/><circle cx="34" cy="741" r="3" fill="#b6f36b"/><text x="46" y="745" font-size="9" letter-spacing="1" fill="#8b96a9">LOCAL DATABASE</text><text x="196" y="745" text-anchor="end" font-size="9" fill="#b6f36b" font-weight="700">ON</text>
+<text x="272" y="76" font-size="9" letter-spacing="2" fill="#6d788b" font-weight="700">YOUR GAMING JOURNEY</text><text x="272" y="110" font-size="27" font-weight="700" fill="#eef1f7">Calendar</text>
+<rect x="272" y="132" width="928" height="360" rx="14" fill="url(#card)" stroke="#202938"/>
+<text x="296" y="166" font-size="16" font-weight="700" fill="#eef1f7">Upcoming story finishes</text>
+<line x1="296" y1="188" x2="1176" y2="188" stroke="#1c2430"/>
+<rect x="296" y="206" width="46" height="50" rx="9" fill="#182230"/><text x="319" y="228" text-anchor="middle" font-size="17" fill="#b6f36b">12</text><text x="319" y="245" text-anchor="middle" font-size="9" fill="#9aa6b8">Dec</text>
+<text x="360" y="224" font-size="13" font-weight="700" fill="#eef1f7">Elden Ring</text><text x="360" y="242" font-size="10" fill="#8792a6">45.0 main-story hours remaining</text><text x="1176" y="233" text-anchor="end" font-size="11" fill="#8792a6">2026-12-12</text>
+<line x1="296" y1="272" x2="1176" y2="272" stroke="#1c2430"/>
+<rect x="296" y="290" width="46" height="50" rx="9" fill="#182230"/><text x="319" y="312" text-anchor="middle" font-size="17" fill="#b6f36b">20</text><text x="319" y="329" text-anchor="middle" font-size="9" fill="#9aa6b8">Dec</text>
+<text x="360" y="308" font-size="13" font-weight="700" fill="#eef1f7">Cyberpunk 2077</text><text x="360" y="326" font-size="10" fill="#8792a6">18.5 main-story hours remaining</text><text x="1176" y="317" text-anchor="end" font-size="11" fill="#8792a6">2026-12-20</text>
+<line x1="296" y1="356" x2="1176" y2="356" stroke="#1c2430"/>
+<rect x="296" y="374" width="46" height="50" rx="9" fill="#182230"/><text x="319" y="396" text-anchor="middle" font-size="17" fill="#b6f36b">03</text><text x="319" y="413" text-anchor="middle" font-size="9" fill="#9aa6b8">Jan</text>
+<text x="360" y="392" font-size="13" font-weight="700" fill="#eef1f7">Baldur's Gate 3</text><text x="360" y="410" font-size="10" fill="#8792a6">72.0 main-story hours remaining</text><text x="1176" y="401" text-anchor="end" font-size="11" fill="#8792a6">2027-01-03</text>
+</svg>

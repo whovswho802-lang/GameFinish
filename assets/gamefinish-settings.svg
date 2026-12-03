@@ -1,0 +1,27 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Inter,Segoe UI,sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d121b"/><stop offset="1" stop-color="#07080d"/></linearGradient><linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f16"/><stop offset="1" stop-color="#090c12"/></linearGradient><linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f141d"/><stop offset="1" stop-color="#0c1017"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff82"/><stop offset="1" stop-color="#a6ec55"/></linearGradient></defs>
+<rect width="1280" height="800" fill="url(#bg)"/><rect width="236" height="800" fill="url(#side)"/><line x1="236" y1="0" x2="236" y2="800" stroke="#171d28"/>
+<rect x="24" y="26" width="38" height="38" rx="12" fill="url(#accent)"/><text x="43" y="51" text-anchor="middle" font-size="18" fill="#101607">&#127918;</text>
+<text x="74" y="44" font-size="13" font-weight="700" letter-spacing="1.6" fill="#f2f6ee">GAMEFINISH</text><text x="74" y="59" font-size="9" letter-spacing="2" fill="#6b7688">STORY TRACKER</text>
+<text x="24" y="110" font-size="9" letter-spacing="2" fill="#6d788b" font-weight="700">WORKSPACE</text>
+<text x="52" y="153" font-size="12" fill="#8b96a9">Overview</text><text x="52" y="193" font-size="12" fill="#8b96a9">Backlog</text><text x="52" y="233" font-size="12" fill="#8b96a9">Calendar</text><text x="52" y="273" font-size="12" fill="#8b96a9">Statistics</text>
+<rect x="16" y="286" width="204" height="44" rx="10" fill="#16201a" stroke="#2c3a24"/><text x="52" y="313" font-size="12" fill="#d3ff98">Settings</text>
+<rect x="16" y="720" width="204" height="42" rx="9" fill="#0b1017" stroke="#222c3a"/><circle cx="34" cy="741" r="3" fill="#b6f36b"/><text x="46" y="745" font-size="9" letter-spacing="1" fill="#8b96a9">LOCAL DATABASE</text><text x="196" y="745" text-anchor="end" font-size="9" fill="#b6f36b" font-weight="700">ON</text>
+<text x="272" y="76" font-size="9" letter-spacing="2" fill="#6d788b" font-weight="700">YOUR GAMING JOURNEY</text><text x="272" y="110" font-size="27" font-weight="700" fill="#eef1f7">Settings</text>
+<rect x="272" y="132" width="456" height="240" rx="14" fill="url(#card)" stroke="#202938"/>
+<text x="296" y="166" font-size="16" font-weight="700" fill="#eef1f7">Gaming allowance</text><text x="296" y="188" font-size="11" fill="#8792a6">Used for all main-story deadline calculations.</text>
+<text x="296" y="226" font-size="11.5" fill="#aab5c6">Daily gaming hours</text><rect x="600" y="210" width="104" height="30" rx="7" fill="#0a0f17" stroke="#2a3547"/><text x="616" y="230" font-size="12" fill="#edf0f6">2</text>
+<text x="296" y="276" font-size="11.5" fill="#aab5c6">Weekly gaming hours</text><rect x="600" y="260" width="104" height="30" rx="7" fill="#0a0f17" stroke="#2a3547"/><text x="616" y="280" font-size="12" fill="#edf0f6">14</text>
+<rect x="296" y="312" width="120" height="34" rx="9" fill="url(#accent)"/><text x="356" y="334" text-anchor="middle" font-size="11" font-weight="800" fill="#0f1707">Save settings</text>
+<rect x="744" y="132" width="456" height="240" rx="14" fill="url(#card)" stroke="#202938"/>
+<text x="768" y="166" font-size="16" font-weight="700" fill="#eef1f7">Automatic tracking</text>
+<text x="768" y="202" font-size="11.5" fill="#b3bdcd">Detect registered game processes</text><rect x="1128" y="188" width="33" height="18" rx="9" fill="#4d6a34"/><circle cx="1152" cy="197" r="6" fill="#c7ff8a"/>
+<line x1="768" y1="218" x2="1176" y2="218" stroke="#1c2430"/>
+<text x="768" y="242" font-size="11.5" fill="#b3bdcd">Enable gaming overlay</text><rect x="1128" y="228" width="33" height="18" rx="9" fill="#4d6a34"/><circle cx="1152" cy="237" r="6" fill="#c7ff8a"/>
+<line x1="768" y1="258" x2="1176" y2="258" stroke="#1c2430"/>
+<text x="768" y="282" font-size="11.5" fill="#b3bdcd">Desktop notifications</text><rect x="1128" y="268" width="33" height="18" rx="9" fill="#333d4e"/><circle cx="1137" cy="277" r="6" fill="#b8c2d1"/>
+<text x="768" y="322" font-size="11.5" fill="#aab5c6">Overlay opacity</text><rect x="900" y="310" width="276" height="6" rx="3" fill="#212a38"/><rect x="900" y="310" width="200" height="6" rx="3" fill="#b6f36b"/><circle cx="1100" cy="313" r="8" fill="#c6ff82"/>
+<rect x="272" y="396" width="456" height="150" rx="14" fill="url(#card)" stroke="#202938"/>
+<text x="296" y="430" font-size="16" font-weight="700" fill="#eef1f7">Data &amp; privacy</text><text x="296" y="452" font-size="11" fill="#8792a6">Your gaming history is stored in the local SQLite database.</text>
+<rect x="296" y="474" width="200" height="36" rx="8" fill="#121925" stroke="#2a3547"/><text x="396" y="497" text-anchor="middle" font-size="10" fill="#b3bfd1">Export database backup</text>
+</svg>

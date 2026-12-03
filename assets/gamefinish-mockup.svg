@@ -1,0 +1,75 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Inter,Segoe UI,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d121b"/><stop offset="1" stop-color="#07080d"/></linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f16"/><stop offset="1" stop-color="#090c12"/></linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#151d29"/><stop offset="0.6" stop-color="#131826"/><stop offset="1" stop-color="#1d1a33"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f141d"/><stop offset="1" stop-color="#0c1017"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff82"/><stop offset="1" stop-color="#a6ec55"/></linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+  <rect x="0" y="0" width="236" height="800" fill="url(#side)"/>
+  <line x1="236" y1="0" x2="236" y2="800" stroke="#171d28"/>
+  <rect x="24" y="26" width="38" height="38" rx="12" fill="url(#accent)"/>
+  <text x="43" y="51" text-anchor="middle" font-size="18" fill="#101607">&#127918;</text>
+  <text x="74" y="44" font-size="13" font-weight="700" letter-spacing="1.6" fill="#f2f6ee">GAMEFINISH</text>
+  <text x="74" y="59" font-size="9" letter-spacing="2" fill="#6b7688">STORY TRACKER</text>
+  <text x="24" y="110" font-size="9" letter-spacing="2" fill="#6d788b" font-weight="700">WORKSPACE</text>
+  <rect x="16" y="126" width="204" height="44" rx="10" fill="#16201a" stroke="#2c3a24"/>
+  <rect x="24" y="140" width="16" height="16" rx="4" fill="none" stroke="#d3ff98" stroke-width="1.5"/>
+  <text x="52" y="153" font-size="12" fill="#d3ff98">Overview</text>
+  <text x="52" y="193" font-size="12" fill="#8b96a9">Backlog</text>
+  <rect x="196" y="180" width="20" height="16" rx="5" fill="#1b2330"/><text x="206" y="192" text-anchor="middle" font-size="10" fill="#aab6c8">0</text>
+  <text x="52" y="233" font-size="12" fill="#8b96a9">Calendar</text>
+  <text x="52" y="273" font-size="12" fill="#8b96a9">Statistics</text>
+  <text x="52" y="313" font-size="12" fill="#8b96a9">Settings</text>
+  <rect x="16" y="720" width="204" height="42" rx="9" fill="#0b1017" stroke="#222c3a"/>
+  <circle cx="34" cy="741" r="3" fill="#b6f36b"/>
+  <text x="46" y="745" font-size="9" letter-spacing="1" fill="#8b96a9">LOCAL DATABASE</text>
+  <text x="196" y="745" text-anchor="end" font-size="9" fill="#b6f36b" font-weight="700">ON</text>
+  <text x="272" y="76" font-size="9" letter-spacing="2" fill="#6d788b" font-weight="700">YOUR GAMING JOURNEY</text>
+  <text x="272" y="110" font-size="27" font-weight="700" fill="#eef1f7">Overview</text>
+  <rect x="980" y="70" width="120" height="36" rx="10" fill="#0c1118" stroke="#232c3b"/>
+  <circle cx="1000" cy="88" r="5" fill="none" stroke="#b6f36b" stroke-width="1.5"/>
+  <text x="1014" y="92" font-size="11" fill="#9faabb">Daily target</text>
+  <text x="1080" y="92" font-size="11" fill="#e6f3d6" font-weight="700">2h</text>
+  <rect x="1108" y="70" width="36" height="36" rx="9" fill="#111722" stroke="#263042"/>
+  <rect x="1152" y="70" width="104" height="36" rx="9" fill="url(#accent)"/>
+  <text x="1204" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="#0f1707">+  Add game</text>
+  <rect x="272" y="130" width="984" height="150" rx="18" fill="url(#hero)" stroke="#232c3c"/>
+  <text x="308" y="180" font-size="9" letter-spacing="2" fill="#b6f36b" font-weight="700">YOUR STORY, YOUR PACE</text>
+  <text x="308" y="212" font-size="24" font-weight="700" fill="#ffffff">Every story has an ending.</text>
+  <text x="308" y="242" font-size="24" font-weight="700" fill="#b6f36b">Know when yours arrives.</text>
+  <text x="308" y="266" font-size="11" fill="#9aa5b7">Track the hours. Plan the journey. Finish the main story.</text>
+  <circle cx="1120" cy="205" r="60" fill="none" stroke="#b6f36b" stroke-opacity="0.2"/>
+  <circle cx="1120" cy="205" r="75" fill="none" stroke="#b6f36b" stroke-opacity="0.15"/>
+  <text x="1120" y="218" text-anchor="middle" font-size="34" fill="#b6f36b" opacity="0.8">&#127918;</text>
+  <rect x="272" y="300" width="237" height="110" rx="14" fill="url(#card)" stroke="#1f2735"/>
+  <circle cx="292" cy="322" r="6" fill="none" stroke="#b6f36b" stroke-width="1.5"/>
+  <text x="306" y="326" font-size="9" letter-spacing="1.2" fill="#8e9bb0" font-weight="700">LIFETIME PLAYTIME</text>
+  <text x="292" y="360" font-size="25" font-weight="700" fill="#f2f6ee">0h 0m</text>
+  <text x="292" y="382" font-size="10" fill="#727e92">Across your library</text>
+  <rect x="521" y="300" width="237" height="110" rx="14" fill="url(#card)" stroke="#1f2735"/>
+  <text x="541" y="326" font-size="9" letter-spacing="1.2" fill="#8e9bb0" font-weight="700">THIS WEEK</text>
+  <text x="541" y="360" font-size="25" font-weight="700" fill="#f2f6ee">0h 0m</text>
+  <text x="541" y="382" font-size="10" fill="#727e92">14.0h left in weekly target</text>
+  <rect x="770" y="300" width="237" height="110" rx="14" fill="url(#card)" stroke="#1f2735"/>
+  <text x="790" y="326" font-size="9" letter-spacing="1.2" fill="#8e9bb0" font-weight="700">STORIES FINISHED</text>
+  <text x="790" y="360" font-size="25" font-weight="700" fill="#f2f6ee">0</text>
+  <text x="790" y="382" font-size="10" fill="#727e92">Main stories completed</text>
+  <rect x="1019" y="300" width="237" height="110" rx="14" fill="url(#card)" stroke="#1f2735"/>
+  <text x="1039" y="326" font-size="9" letter-spacing="1.2" fill="#8e9bb0" font-weight="700">BACKLOG</text>
+  <text x="1039" y="360" font-size="25" font-weight="700" fill="#f2f6ee">0</text>
+  <text x="1039" y="382" font-size="10" fill="#727e92">Stories waiting for you</text>
+  <text x="272" y="452" font-size="9" letter-spacing="2" fill="#6d788b" font-weight="700">IN PROGRESS</text>
+  <text x="272" y="478" font-size="17" font-weight="700" fill="#eef1f7">Currently playing</text>
+  <text x="1200" y="474" text-anchor="end" font-size="11" fill="#b6f36b">View library &#8594;</text>
+  <rect x="272" y="492" width="984" height="120" rx="14" fill="none" stroke="#2d3849" stroke-dasharray="6 5"/>
+  <text x="764" y="545" text-anchor="middle" font-size="22" fill="#b6f36b">&#127918;</text>
+  <text x="764" y="568" text-anchor="middle" font-size="13" font-weight="700" fill="#e8edf5">No active story yet</text>
+  <text x="764" y="586" text-anchor="middle" font-size="11" fill="#8b97ac">Add a game and register its executable to start automatic tracking.</text>
+  <rect x="690" y="598" width="148" height="30" rx="9" fill="url(#accent)"/>
+  <text x="764" y="618" text-anchor="middle" font-size="11" font-weight="800" fill="#0f1707">Add your first game</text>
+  <text x="272" y="656" font-size="9" letter-spacing="2" fill="#6d788b" font-weight="700">UP NEXT</text>
+  <text x="272" y="682" font-size="17" font-weight="700" fill="#eef1f7">Your backlog</text>
+  <text x="1200" y="678" text-anchor="end" font-size="11" fill="#b6f36b">See all &#8594;</text>
+</svg>
