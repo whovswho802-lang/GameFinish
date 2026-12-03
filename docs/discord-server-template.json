@@ -1,0 +1,186 @@
+﻿{
+    "name":  "GameFinish",
+    "description":  "Local-first story tracker community",
+    "roles":  [
+                  {
+                      "hoist":  true,
+                      "color":  15158332,
+                      "name":  "Admin",
+                      "permissions":  "8"
+                  },
+                  {
+                      "hoist":  true,
+                      "color":  3447003,
+                      "name":  "Moderator",
+                      "permissions":  "1099511627776"
+                  },
+                  {
+                      "hoist":  true,
+                      "color":  3066993,
+                      "name":  "Developer",
+                      "permissions":  "0"
+                  },
+                  {
+                      "hoist":  true,
+                      "color":  10181046,
+                      "name":  "Tester",
+                      "permissions":  "0"
+                  },
+                  {
+                      "hoist":  false,
+                      "color":  15844367,
+                      "name":  "Supporter",
+                      "permissions":  "0"
+                  },
+                  {
+                      "hoist":  false,
+                      "color":  0,
+                      "name":  "Member",
+                      "permissions":  "0"
+                  },
+                  {
+                      "hoist":  false,
+                      "color":  9807270,
+                      "name":  "Muted",
+                      "permissions":  "0"
+                  }
+              ],
+    "categories":  [
+                       {
+                           "name":  "START HERE",
+                           "type":  "category",
+                           "children":  [
+                                            {
+                                                "name":  "welcome",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "rules",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "announcements",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "roles",
+                                                "type":  "text"
+                                            }
+                                        ]
+                       },
+                       {
+                           "name":  "COMMUNITY",
+                           "type":  "category",
+                           "children":  [
+                                            {
+                                                "name":  "general",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "introductions",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "off-topic",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "screenshots",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "suggestions",
+                                                "type":  "text"
+                                            }
+                                        ]
+                       },
+                       {
+                           "name":  "GAMEFINISH",
+                           "type":  "category",
+                           "children":  [
+                                            {
+                                                "name":  "gamefinish-chat",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "feature-requests",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "bug-reports",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "showcase",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "help",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "faq",
+                                                "type":  "text"
+                                            }
+                                        ]
+                       },
+                       {
+                           "name":  "BETA / DEV",
+                           "type":  "category",
+                           "children":  [
+                                            {
+                                                "name":  "beta-testing",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "dev-log",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "dev-chat",
+                                                "type":  "text"
+                                            }
+                                        ]
+                       },
+                       {
+                           "name":  "VOICE",
+                           "type":  "category",
+                           "children":  [
+                                            {
+                                                "name":  "General VC",
+                                                "type":  "voice"
+                                            },
+                                            {
+                                                "name":  "Gaming VC",
+                                                "type":  "voice"
+                                            },
+                                            {
+                                                "name":  "Focus / Study VC",
+                                                "type":  "voice"
+                                            },
+                                            {
+                                                "name":  "Stream Room",
+                                                "type":  "voice"
+                                            }
+                                        ]
+                       },
+                       {
+                           "name":  "STAFF",
+                           "type":  "category",
+                           "children":  [
+                                            {
+                                                "name":  "staff-chat",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "mod-log",
+                                                "type":  "text"
+                                            },
+                                            {
+                                                "name":  "reports",
+                                                "type":  "text"
+                                            }
+                                        ]
+                       }
+                   ]
+}
