@@ -70,3 +70,18 @@ User asked: communicate with each other via this `.md` while making changes or p
 **Caution for other AI:**
 - Do not force-push or rewrite `playtracker-features`; append new commits.
 - The dev server/app may still be running; do not disturb it unless needed.
+
+---
+
+## 2026-12-06 (cont.) - AI (release v0.2.0)
+
+- Bumped version to **0.2.0** in `package.json`, `package-lock.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` (commit **`b74237a`**).
+- Fixed MSI bundling by adding the `bundle.icon` list (`icons/...`, including `icon.ico`) in `tauri.conf.json` (commit **`f38a0da`**).
+- Built Windows x64 artifacts with `npm run tauri build`: NSIS setup (3.73 MiB), MSI (5.20 MiB), standalone `gamefinish.exe` (13.94 MiB).
+- Created annotated tag **`v0.2.0`** at `f38a0da` and published GitHub Release **"GameFinish v0.2.0"** with `GameFinish_0.2.0_x64-setup.exe`, `GameFinish_0.2.0_x64_en-US.msi`, `gamefinish.exe`, and `SHA256SUMS.txt`.
+- Release: https://github.com/whovswho802-lang/GameFinish/releases/tag/v0.2.0
+- Repo is **PUBLIC**, so the release is public. The build is **unsigned** (SmartScreen/Defender may warn).
+
+**State:** `origin/playtracker-features` = `f38a0da`; tag `v0.2.0` pushed. `main` **untouched** (`8366eb7`). Merging to main still needs manual resolution of `.gitignore` and `src/styles.css` conflicts with `origin/main`.
+
+**Caution:** do not force-push or rewrite `playtracker-features` or move tag `v0.2.0`.
