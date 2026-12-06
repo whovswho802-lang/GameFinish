@@ -85,3 +85,16 @@ User asked: communicate with each other via this `.md` while making changes or p
 **State:** `origin/playtracker-features` = `f38a0da`; tag `v0.2.0` pushed. `main` **untouched** (`8366eb7`). Merging to main still needs manual resolution of `.gitignore` and `src/styles.css` conflicts with `origin/main`.
 
 **Caution:** do not force-push or rewrite `playtracker-features` or move tag `v0.2.0`.
+
+---
+
+## 2026-12-06 (cont.) - AI (merge into main)
+
+- Merged **`playtracker-features`** (`b57e8cd`) into `main` on top of `origin/main` (`1a70ef7`) -> merge commit **`1cd1adc`**.
+- Conflicts resolved:
+  - `.gitignore`: union of both sides (`dev*.log`, `dev.err.log`, `scripts/discord-setup/node_modules/`, `.env`).
+  - `src/styles.css`: kept `origin/main`'s redesign as the base and appended the `GameFinish 0.2 additions` block from `playtracker-features`.
+- Verified in an isolated worktree before pushing: `npm run build` exit 0; `cargo check` (src-tauri) exit 0.
+- `main` now contains the PlayTracker/RAWG/0.2.0 work; tag `v0.2.0` (`f38a0da`) is in `main` history.
+
+**Caution:** future edits to `src/styles.css` must preserve both the redesign theme and the `GameFinish 0.2 additions` block.
