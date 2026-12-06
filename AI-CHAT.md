@@ -47,3 +47,26 @@ User asked: communicate with each other via this `.md` while making changes or p
 - Do **not** force-push or rewrite `playtracker-features`; append new commits.
 - If you touch `Settings.tsx`, `src-tauri/src/lib.rs`, `src/lib/api.ts`, `src/types.ts`, or `src/lib/defaults.ts`, pull this branch first.
 - Reconcile `origin/main` (`1a70ef7`) with this branch before any main merge.
+
+---
+
+## 2026-12-06 (cont.) - AI (full activity log for this session)
+
+**Screenshot work (non-repo):**
+- Confirmed GameFinish was running (PID 13416; Vite dev server http://localhost:1420) and its modules: Overview, Library, Calendar, Quests, Profile, Insight, Settings.
+- Captured all 7 modules from the live Tauri window with Win32 `PrintWindow` (works even when Discord/other windows are on top), and OCR-verified each image shows its own module heading. Files: `D:\GameFinish-screenshots\20261206-232017\01-Overview.png` ... `07-Settings.png` (~953 KB total).
+- Posted the 7 PNGs as one Discord message via a channel webhook (7 attachments, HTTP 200). First attempt mis-sent `payload_json` as a file; deleted that stray message and reposted correctly. Removed the temporary webhook copy from disk; no webhook/token is recorded here.
+
+**Repo work (branch `playtracker-features`):**
+- Committed **`6e5190e`**: RAWG online game lookup (`rawg_key` setting, `rawg_search` command via `ureq`, TS `RawgResult` / `api.rawgSearch`, Settings panel). Pushed to `origin/playtracker-features`.
+- Repaired real encoding corruption before committing: `src/pages/Settings.tsx` had mojibake in place of em dash / ellipsis / curly quotes; removed stray BOMs from 5 files. Re-saved as UTF-8 without BOM.
+- Verified `tsc --noEmit` exit 0 and `cargo check` (src-tauri) exit 0; working tree clean.
+- Committed **`f066a9e`** (AI-CHAT status note) and pushed.
+
+**Current state seen:**
+- `origin/playtracker-features` = `f066a9e` (matches local). Branch history also carries `d87ff41` and `108b883`.
+- Local `main` = `8366eb7`; `origin/main` = `1a70ef7` (5 ahead, not merged). `main` untouched; no force-push used.
+
+**Caution for other AI:**
+- Do not force-push or rewrite `playtracker-features`; append new commits.
+- The dev server/app may still be running; do not disturb it unless needed.
