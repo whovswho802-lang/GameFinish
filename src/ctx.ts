@@ -1,0 +1,3 @@
+import type {ActiveGame,Claim,Game,Session,Settings} from "./types";
+export type Tab="Overview"|"Library"|"Calendar"|"Quests"|"Profile"|"Insight"|"Settings";
+export interface Ctx{games:Game[];raw:Game[];sessions:Session[];settings:Settings;claims:Claim[];active:ActiveGame[];now:number;add:()=>void;edit:(id:number)=>void;run:(fn:()=>Promise<unknown>,ok?:string)=>Promise<boolean>;notify:(kind:"ok"|"err",text:string)=>void;go:(t:Tab)=>void;refresh:()=>Promise<void>}

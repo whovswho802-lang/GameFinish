@@ -1,0 +1,19 @@
+import {useMemo} from "react"; import {Star} from "lucide-react"; import type {CSSProperties} from "react";
+import type {Ctx} from "../ctx"; import {ACCENTS,TITLES,computeProfile} from "../lib/xp"; import {claimedXp} from "../lib/quests"; import {streaks} from "../lib/insight"; import {fmtHours} from "../lib/dates"; import {useLocal} from "../lib/useLocal"; import {Metric,Stars} from "../components/ui";
+export function Profile({c}:{c:Ctx}){
+ const p=useMemo(()=>computeProfile(c.games,claimedXp(c.claims.map(x=>x.id))),[c.games,c.claims]);
+ const [name,setName]=useLocal("gf.name","Player"),[titleSel,setTitleSel]=useLocal("gf.title",""),[accentSel,setAccentSel]=useLocal("gf.accent","lime");
+ const unlocked=TITLES.filter(([l])=>p.level>=l).map(t=>t[1]),shown=unlocked.includes(titleSel)?titleSel:p.title;
+ const accent=ACCENTS.find(a=>a.id===accentSel&&p.level>=a.level)?.color??"#b6f36b";
+ const done=c.raw.filter(g=>g.status==="Completed").sort((a,b)=>(b.completed_at||"").localeCompare(a.completed_at||"")).slice(0,5),favs=c.raw.filter(g=>g.favorite).slice(0,5);
+ const rated=c.raw.filter(g=>g.rating!=null),avg=rated.length?rated.reduce((a,g)=>a+(g.rating as number),0)/rated.length:0,st=streaks(c.sessions.filter(s=>s.ended_at),new Date(c.now));
+ return <>
+  <div className="profile-card" style={{"--accent":accent} as CSSProperties}><div className="hex"><b>{p.level}</b><small>LEVEL</small></div><div className="grow"><input className="name-input" value={name} maxLength={24} onChange={e=>setName(e.target.value)} aria-label="Display name"/><div className="inline"><select value={shown} onChange={e=>setTitleSel(e.target.value)} aria-label="Profile title">{unlocked.map(t=><option key={t}>{t}</option>)}</select><span className="muted">{p.next?`Next title “${p.next.title}” at level ${p.next.level}`:"All titles unlocked"}</span></div>
+   <div className="progress xp"><i style={{width:Math.min(100,p.into/p.needed*100)+"%"}}/></div><div className="progress-meta"><span>{p.xp.toLocaleString()} XP total</span><b>{p.into} / {p.needed} XP to level {p.level+1}</b></div></div></div>
+  <div className="metrics"><Metric icon={<Star/>} label="GAMES" value={String(c.raw.length)} sub={`${rated.length} rated${rated.length?` · avg ${avg.toFixed(1)}★`:""}`}/><Metric icon={<Star/>} label="PLAYTIME" value={fmtHours(c.games.reduce((a,g)=>a+g.played_hours,0))} sub="All games combined"/><Metric icon={<Star/>} label="STORIES FINISHED" value={String(done.length?c.raw.filter(g=>g.status==="Completed").length:0)} sub="Main stories completed"/><Metric icon={<Star/>} label="BEST STREAK" value={`${st.longest}d`} sub={`Current: ${st.current} days`}/></div>
+  <div className="settings"><div className="panel"><h3>Where your XP comes from</h3>{p.breakdown.map(b=><div key={b.label} className="kv"><span>{b.label}</span><b>{b.xp.toLocaleString()} XP</b></div>)}<p className="muted">10 XP per hour played · 250 per finished story · 5 per game added · quest rewards.</p></div>
+   <div className="panel"><h3>Profile accent</h3><p className="muted">Unlock new colors as you level up.</p><div className="swatches">{ACCENTS.map(a=>{const locked=p.level<a.level;return <button key={a.id} disabled={locked} className={`swatch ${accentSel===a.id&&!locked?"sel":""}`} style={{background:a.color}} onClick={()=>setAccentSel(a.id)} title={locked?`Unlocks at level ${a.level}`:a.name}>{locked?`Lv ${a.level}`:""}</button>})}</div></div>
+   <div className="panel"><h3>Recently finished</h3>{done.map(g=><div key={g.id} className="kv"><span>{g.title}</span><Stars value={g.rating}/></div>)}{!done.length&&<p className="muted">Finish a main story to see it here.</p>}</div>
+   <div className="panel"><h3>Favorites</h3>{favs.map(g=><div key={g.id} className="kv"><span>{g.title}</span><span className="muted">{g.played_hours.toFixed(1)}h</span></div>)}{!favs.length&&<p className="muted">Star games in your library to feature them.</p>}</div></div>
+ </>
+}
