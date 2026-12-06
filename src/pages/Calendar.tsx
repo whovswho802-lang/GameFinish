@@ -1,0 +1,11 @@
+import type {Ctx} from "../ctx"; import {calculateDeadline} from "../lib/deadline"; import {fmtHours} from "../lib/dates"; import {summary} from "../lib/insight";
+export function CalendarPage({c}:{c:Ctx}){
+ const rows=c.games.filter(g=>g.status!=="Completed").map(g=>({g,d:calculateDeadline(g.main_story_hours,g.played_hours,c.settings.daily_hours,g.remaining_override,g.preferred_finish,c.now)})).filter(r=>r.d.known).sort((a,b)=>(a.d.finishDate??"9999").localeCompare(b.d.finishDate??"9999")||a.g.title.localeCompare(b.g.title));
+ const sm=summary(c.games,c.sessions,c.settings.daily_hours),unknown=c.games.filter(g=>g.status!=="Completed"&&!calculateDeadline(g.main_story_hours,g.played_hours,1,g.remaining_override).known).length;
+ return <>
+  <div className="metrics three"><div className="metric"><div className="metric-top"><small>BACKLOG MAIN-STORY HOURS</small></div><strong>{fmtHours(sm.backlogHours)}</strong><p>Across games with an estimate</p></div><div className="metric"><div className="metric-top"><small>AT YOUR DAILY TARGET</small></div><strong>{Number.isFinite(sm.backlogDays)?`${Math.ceil(sm.backlogDays)} days`:"—"}</strong><p>{c.settings.daily_hours}h per day, one game at a time</p></div><div className="metric"><div className="metric-top"><small>WITHOUT AN ESTIMATE</small></div><strong>{unknown}</strong><p>Add a Main Story estimate to plan them</p></div></div>
+  <div className="panel"><h3>Upcoming story finishes</h3>
+   {rows.map(({g,d})=>{const fd=d.finishDate?new Date(d.finishDate+"T12:00:00"):null;return <div key={g.id} className="calendar-row"><div className="datebox"><b>{fd?fd.getDate():"—"}</b><small>{fd?fd.toLocaleString("en",{month:"short"}):"TBD"}</small></div><div className="grow"><b>{g.title}</b><small>{d.remaining.toFixed(1)} main-story hours remaining{g.preferred_finish?` · target ${g.preferred_finish}`:""}</small></div>{g.preferred_finish&&<span className={`pace ${d.onSchedule?"ok":"late"}`}>{d.onSchedule?"On schedule":`Needs ${d.requiredDaily.toFixed(1)}h/day`}</span>}<span className="muted">{d.finishDate??"Set a daily target"}</span><button className="secondary small" onClick={()=>c.edit(g.id)}>Edit</button></div>})}
+   {!rows.length&&<p className="muted">Add games with Main Story estimates to see expected finish dates.</p>}</div>
+ </>
+}

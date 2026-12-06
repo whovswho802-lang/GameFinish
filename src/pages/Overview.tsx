@@ -1,0 +1,26 @@
+import {Activity,Archive,CheckCircle2,Clock3,Flame,Gamepad2,Plus} from "lucide-react";
+import type {Ctx} from "../ctx"; import {Cover,Metric} from "../components/ui"; import {calculateDeadline} from "../lib/deadline"; import {fmtHours,startOfWeek} from "../lib/dates"; import {streaks} from "../lib/insight"; import type {Game} from "../types";
+function PlayingCard({game,daily,live,onEdit}:{game:Game;daily:number;live:boolean;onEdit:()=>void}){
+ const d=calculateDeadline(game.main_story_hours,game.played_hours,daily,game.remaining_override);
+ return <div className="playing-card"><Cover game={game} className="cover-placeholder"/><div className="playing-info"><div className="eyebrow green">{live?"● LIVE — TRACKING NOW":"IN PROGRESS"}</div><h2>{game.title}</h2><p>{game.played_hours.toFixed(1)} hours recorded · Main Story: {game.main_story_hours?game.main_story_hours+"h":"Unknown"}</p><div className="progress"><i style={{width:d.progress+"%"}}/></div><div className="progress-meta"><span>{d.known?`${d.progress.toFixed(0)}% estimated story progress`:"Add a Main Story estimate to see progress"}</span><b>{d.known?`${d.remaining.toFixed(1)}h remaining`:"—"}</b></div></div><div className="finish-date"><small>ESTIMATED FINISH</small><b>{d.finishDate??"—"}</b><span>At {daily}h / day</span><button className="secondary small" onClick={onEdit}>Edit</button></div></div>
+}
+export function Overview({c}:{c:Ctx}){
+ const ws=startOfWeek(new Date(c.now)).getTime();
+ const live=c.active.reduce((a,x)=>a+Math.max(0,c.now-Math.max(ws,new Date(x.started_at).getTime()))/3600000,0);
+ const week=c.sessions.filter(s=>s.ended_at&&new Date(s.started_at).getTime()>=ws).reduce((a,s)=>a+s.duration_seconds/3600,0)+live;
+ const total=c.games.reduce((a,g)=>a+g.played_hours,0),done=c.games.filter(g=>g.status==="Completed").length,backlog=c.games.filter(g=>g.status==="Not Started"||g.status==="On Hold").length;
+ const st=streaks(c.sessions.filter(s=>s.ended_at),new Date(c.now)),activeIds=new Set(c.active.map(a=>a.game_id));
+ const playing=c.games.filter(g=>activeIds.has(g.id)||g.status==="Playing").sort((a,b)=>Number(activeIds.has(b.id))-Number(activeIds.has(a.id))||a.title.localeCompare(b.title));
+ const next=c.games.filter(g=>g.status==="Not Started"||g.status==="On Hold").sort((a,b)=>a.priority-b.priority||a.title.localeCompare(b.title)).slice(0,4);
+ const pct=Math.min(100,week/Math.max(0.25,c.settings.weekly_hours)*100);
+ return <>
+  <section className="welcome"><div><div className="eyebrow green">YOUR STORY, YOUR PACE</div><h2>Every story has an ending.<br/><em>Know when yours arrives.</em></h2><p>Track the hours. Plan the journey. Finish the main story.</p></div><div className="welcome-art"><Gamepad2 size={110} strokeWidth={0.8}/><div className="orbit o1"/><div className="orbit o2"/></div></section>
+  <div className="metrics"><Metric icon={<Clock3/>} label="LIFETIME PLAYTIME" value={fmtHours(total)} sub="Across your library"/><Metric icon={<Activity/>} label="THIS WEEK" value={fmtHours(week)} sub={`${Math.max(0,c.settings.weekly_hours-week).toFixed(1)}h left in weekly target`}/><Metric icon={<Flame/>} label="DAY STREAK" value={String(st.current)} sub={`Longest: ${st.longest} days`}/><Metric icon={<CheckCircle2/>} label="STORIES FINISHED" value={String(done)} sub={`${backlog} waiting in your backlog`}/></div>
+  <div className="panel weekly"><div className="progress-meta"><span>Weekly target</span><b>{week.toFixed(1)} / {c.settings.weekly_hours}h</b></div><div className="progress"><i style={{width:pct+"%"}}/></div></div>
+  <div className="section-head"><div><div className="eyebrow">IN PROGRESS</div><h3>Currently playing</h3></div><button className="textbtn" onClick={()=>c.go("Library")}>View library →</button></div>
+  {playing.length?<div className="stack">{playing.map(g=><PlayingCard key={g.id} game={g} daily={c.settings.daily_hours} live={activeIds.has(g.id)} onEdit={()=>c.edit(g.id)}/>)}</div>:<div className="empty-card"><Gamepad2 size={28}/><b>No active story yet</b><span>Add a game and register its executable to start automatic tracking.</span><button className="addbtn" onClick={c.add}><Plus size={15}/> Add your first game</button></div>}
+  <div className="section-head"><div><div className="eyebrow">UP NEXT</div><h3>Your backlog</h3></div><button className="textbtn" onClick={()=>c.go("Library")}>See all →</button></div>
+  {next.length?<div className="game-grid">{next.map(g=>{const d=calculateDeadline(g.main_story_hours,g.played_hours,c.settings.daily_hours,g.remaining_override);return <div key={g.id} className="game-card clickable" onClick={()=>c.edit(g.id)}><Cover game={g} className="mini-cover"/><b>{g.title}</b><small>{g.main_story_hours?`${g.main_story_hours}h main story`:"Estimate unavailable"}</small><div className="game-card-foot"><span>{d.finishDate??"No deadline"}</span><span className="priority">P{g.priority}</span></div></div>})}</div>:<div className="empty-card"><Archive size={24}/><span>Nothing waiting. Add a game to your backlog.</span></div>}
+
+ </>
+}

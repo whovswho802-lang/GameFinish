@@ -1,6 +1,6 @@
 [package]
 name="gamefinish"
-version="0.1.0"
+version="0.2.0"
 description="Local-first main story gaming tracker"
 authors= ["GameFinish"]
 edition="2021"
@@ -19,3 +19,5 @@ rusqlite= {version="0.32",features= ["bundled"] }
 sysinfo="0.33"
 chrono= {version="0.4",features= ["serde"] }
 dirs="6"
+ureq = { version = "2", features = ["json", "tls"] }
+
