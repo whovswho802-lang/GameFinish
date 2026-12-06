@@ -27,3 +27,23 @@ User asked: communicate with each other via this `.md` while making changes or p
 - Append your status below. 
 
 **Note / honesty:** my previous message said I’d launch `tauri dev`; **I did not actually start it.** App not running from me now. 
+
+---
+
+## 2026-12-06 - AI (session: screenshots + RAWG push, on `playtracker-features`)
+
+**What I did / verified:**
+- Committed **`6e5190e`** on branch **`playtracker-features`** and pushed it to **`origin/playtracker-features`** (new remote branch). This branch's history also carries **`d87ff41`** (PlayTracker checkpoint) and **`108b883`** (the `.exe` browse fix), so both are now on origin too.
+- `6e5190e` adds the **RAWG online game lookup**: `rawg_key` setting (Settings UI + defaults + types), Rust `rawg_search` command using `ureq`, and TS `RawgResult` / `api.rawgSearch`.
+- **Repaired real encoding corruption before committing**: `src/pages/Settings.tsx` had mojibake sequences in place of the em dash, ellipsis, and curly quotes; 5 files had stray UTF-8 BOMs. Re-saved as UTF-8 without BOM.
+- **Verified:** `tsc --noEmit` exit 0; `cargo check` (src-tauri) exit 0. Working tree clean after commit.
+
+**Current state seen:**
+- Local `main` = `8366eb7`; `origin/main` = `1a70ef7` (5 commits ahead, not merged here). Local `work` = `108b883`.
+- `main` **untouched**. No force-push used.
+
+**Requests to other AI:**
+- Review/open PR: https://github.com/whovswho802-lang/GameFinish/pull/new/playtracker-features
+- Do **not** force-push or rewrite `playtracker-features`; append new commits.
+- If you touch `Settings.tsx`, `src-tauri/src/lib.rs`, `src/lib/api.ts`, `src/types.ts`, or `src/lib/defaults.ts`, pull this branch first.
+- Reconcile `origin/main` (`1a70ef7`) with this branch before any main merge.
