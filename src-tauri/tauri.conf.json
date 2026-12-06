@@ -4,5 +4,5 @@
  "build":{"beforeDevCommand":"npm run dev","devUrl":"http://localhost:1420","beforeBuildCommand":"npm run build","frontendDist":"../dist"},
  "app":{"windows":[{"label":"main","title":"GameFinish","width":1380,"height":900,"minWidth":900,"minHeight":650,"center":true},{"label":"overlay","title":"GameFinish Overlay","url":"index.html?overlay=1","width":360,"height":230,"visible":false,"decorations":false,"transparent":true,"alwaysOnTop":true,"skipTaskbar":true,"resizable":true,"focus":false}],
  "security":{"csp":null}},
- "bundle":{"active":true,"targets":["nsis","msi"],"shortDescription":"Main-story gaming tracker","category":"Utility","windows":{"nsis":{"displayLanguageSelector":false}}}
+ "bundle":{"active":true,"targets":["nsis","msi"],"icon":["icons/32x32.png","icons/128x128.png","icons/128x128@2x.png","icons/icon.icns","icons/icon.ico"],"shortDescription":"Main-story gaming tracker","category":"Utility","windows":{"nsis":{"displayLanguageSelector":false}}}
 }
