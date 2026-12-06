@@ -87,6 +87,7 @@ struct Settings {
     overlay_opacity: f64,
     notifications: bool,
     hotkey: String,
+    rawg_key: String,
 }
 
 #[derive(Serialize, Deserialize, Clone)]
@@ -202,6 +203,7 @@ fn read_settings(c: &Connection) -> Settings {
         overlay_opacity: setting(c, "overlay_opacity", "0.88").parse().unwrap_or(0.88),
         notifications: setting(c, "notifications", "true") == "true",
         hotkey: setting(c, "hotkey", "CTRL+SHIFT+G"),
+        rawg_key: setting(c, "rawg_key", ""),
     }
 }
 
@@ -580,6 +582,7 @@ fn save_settings(app: AppHandle, s: State<AppState>, settings: Settings) -> Resu
             ("overlay_opacity", settings.overlay_opacity.to_string()),
             ("notifications", settings.notifications.to_string()),
             ("hotkey", settings.hotkey.trim().to_string()),
+            ("rawg_key", settings.rawg_key.trim().to_string()),
         ] {
             set(&c, k, v);
         }
@@ -857,9 +860,59 @@ pub fn run() {
 
         .invoke_handler(tauri::generate_handler![
             list_games, add_game, update_game, adjust_played_hours, delete_game, list_sessions, add_session,
-            delete_session, active_games, get_settings, save_settings, set_detection, list_claims, claim_quest,
+            delete_session, active_games, get_settings, save_settings, set_detection, list_claims, claim_quest, rawg_search,
             export_database, export_json, import_json
         ])
         .run(tauri::generate_context!())
         .expect("error while running GameFinish");
+}
+
+
+
+#[derive(Serialize, Deserialize, Clone)]
+struct RawgResult {
+    id: i64,
+    name: String,
+    background_image: Option<String>,
+    playtime: Option<i64>,
+    genres: Vec<String>,
+    released: Option<String>,
+    slug: String,
+}
+
+#[tauri::command]
+fn rawg_search(s: State<AppState>, query: String) -> Result<Vec<RawgResult>, String> {
+    let q = query.trim().to_string();
+    if q.is_empty() {
+        return Err("Type a game title to search".into());
+    }
+    let key = {
+        let c = lock(&s.db);
+        setting(&c, "rawg_key", "")
+    };
+    if key.trim().is_empty() {
+        return Err("Add a RAWG API key in Settings to search online (free at rawg.io/apidocs)".into());
+    }
+    let resp = ureq::get("https://api.rawg.io/api/games")
+        .query("key", &key)
+        .query("search", &q)
+        .query("page_size", "8")
+        .call()
+        .map_err(|e| format!("RAWG request failed: {e}"))?;
+    let body: serde_json::Value = resp.into_json().map_err(|e| format!("Bad RAWG response: {e}"))?;
+    let mut out = Vec::new();
+    if let Some(results) = body.get("results").and_then(|r| r.as_array()) {
+        for r in results {
+            let id = r.get("id").and_then(|v| v.as_i64()).unwrap_or(0);
+            let name = r.get("name").and_then(|v| v.as_str()).unwrap_or("").to_string();
+            if id == 0 || name.is_empty() { continue; }
+            let background_image = r.get("background_image").and_then(|v| v.as_str()).map(|s| s.to_string());
+            let playtime = r.get("playtime").and_then(|v| v.as_i64());
+            let released = r.get("released").and_then(|v| v.as_str()).map(|s| s.to_string());
+            let slug = r.get("slug").and_then(|v| v.as_str()).unwrap_or("").to_string();
+            let genres = r.get("genres").and_then(|v| v.as_array()).map(|a| a.iter().filter_map(|g| g.get("name").and_then(|n| n.as_str()).map(|s| s.to_string())).collect()).unwrap_or_default();
+            out.push(RawgResult { id, name, background_image, playtime, genres, released, slug });
+        }
+    }
+    Ok(out)
 }

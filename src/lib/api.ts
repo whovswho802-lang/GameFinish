@@ -1,4 +1,5 @@
 import {invoke} from "@tauri-apps/api/core"; import type {ActiveGame,Claim,Game,GameInput,Session,Settings} from "../types";
+export interface RawgResult{id:number;name:string;background_image:string|null;playtime:number|null;genres:string[];released:string|null;slug:string}
 export const errMsg=(e:unknown)=>typeof e==="string"?e:e instanceof Error?e.message:"Unexpected error";
 export const api={
  games:()=>invoke<Game[]>("list_games"),
@@ -18,5 +19,6 @@ export const api={
  exportJson:()=>invoke<string>("export_json"),
 
  importJson:(content:string)=>invoke<number>("import_json",{content}),
- detection:(enabled:boolean)=>invoke<void>("set_detection",{enabled})
+ detection:(enabled:boolean)=>invoke<void>("set_detection",{enabled}),
+ rawgSearch:(query:string)=>invoke<RawgResult[]>("rawg_search",{query})
 };
